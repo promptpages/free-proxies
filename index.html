@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxy List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="home" id="home">
+    <h1>Proxies</h1>
+    <p class="sub">Pick a name to open it full screen.</p>
+    <ul class="list" id="proxy-list"></ul>
+  </main>
+
+  <!-- Full screen viewer (hidden until a proxy is clicked) -->
+  <div class="viewer" id="viewer" hidden>
+    <iframe id="frame" title="Proxy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer"></iframe>
+    <button class="close-btn" id="close-btn" aria-label="Exit full screen">Exit</button>
+  </div>
+
+  <!-- Info panel shown after leaving full screen -->
+  <div class="info-backdrop" id="info" hidden>
+    <section class="info" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <h2 id="info-title"></h2>
+      <p id="info-desc"></p>
+      <div class="links" id="info-links"></div>
+      <div class="actions">
+        <button class="btn primary" id="reopen">Open full screen again</button>
+        <button class="btn" id="back">Back to list</button>
+      </div>
+      <p class="hint">If the page above stayed blank, the site may block embedding. Use the official link instead.</p>
+    </section>
+  </div>
+
+  <script src="proxies.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
